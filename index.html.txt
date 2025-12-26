@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Tier Docker App</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 100px; background: #e0f7fa; }
+        h1 { color: #006064; }
+        #status { margin: 40px auto; padding: 30px; background: white; border-radius: 15px; max-width: 800px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <h1>Welcome to My Multi-Tier Docker App! 🚀</h1>
+    <p>Loading status from backend...</p>
+    <div id="status">Loading...</div>
+
+    <script>
+        fetch('/api/')
+            .then(r => r.text())
+            .then(html => document.getElementById('status').innerHTML = html)
+            .catch(err => document.getElementById('status').innerHTML = '<h3 style="color:red;">Error connecting to backend</h3>');
+    </script>
+</body>
+</html>
